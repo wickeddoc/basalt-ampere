@@ -45,15 +45,17 @@ d02bb1b188bbc9ed6bc88ce5e89c7c2d64247290c7bae70fbb9d9d17fe65ed71
 ```
 
 Its expert section is 40.0 GiB. The smaller footprint leaves more RAM headroom;
-the [upstream model card](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt)
+the [upstream model card](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt/blob/a229744b82e18c3e12057ab944062c0c713c7006/README.md)
 reports lower accuracy than IQ3_S. Neither quant is validated here against Q8_0.
 
-The default server selects IQ3_XXS; see [128K default context](#128k-default-context).
+Both packs are model-file version 1, which this build reads, at revision `a229744b`;
+the repository's `main` holds version 2 packs. The default server selects IQ3_XXS;
+see [Context](#context).
 The supplied configurations use port 8088. `Start Basalt.bat` starts the server;
 `Open Basalt UI.bat` starts it if needed and opens `http://127.0.0.1:8088/`.
 
 ```bat
-.venv\Scripts\hf.exe download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-GSQ-RCO-IQ3_XXS.basalt --local-dir models
+.venv\Scripts\hf.exe download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-GSQ-RCO-IQ3_XXS.basalt --local-dir models --revision a229744b82e18c3e12057ab944062c0c713c7006
 bin\basalt.exe serve --config basalt_config.json
 ```
 

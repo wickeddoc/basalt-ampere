@@ -28,7 +28,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j                  # bin/basalt, bin/basalt-bench, bin/basalt-probe, bin/basalt-vision
 pip install -r requirements.txt
 pip install huggingface_hub             # provides the hf download command
-hf download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-GSQ-RCO-IQ3_XXS.basalt --local-dir models
+hf download jesdga/Qwen3.8-Flash-Next-Basalt Qwen3.8-FN-GSQ-RCO-IQ3_XXS.basalt --local-dir models \
+  --revision a229744b82e18c3e12057ab944062c0c713c7006
 mkdir -p models/profiles
 ```
 
@@ -61,8 +62,11 @@ On Windows, after [setup](docs/ampere.md#windows-build), double-click:
 <p align="center"><img src="docs/assets/basalt-format.png" alt="Inside a .basalt file" width="800"></p>
 
 Ready-to-run packs, with the quality of each measured against Q8_0, are on
-[Hugging Face](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt):
+[Hugging Face](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt/tree/a229744b82e18c3e12057ab944062c0c713c7006)
+at revision `a229744b`:
 `Qwen3.8-FN-NVFP4`, `-UD-Q4_K_XL`, `-UD-Q5_K_XL`, `-UD-Q6_K_XL`, `-Q8_0`, `-GSQ-RCO-IQ3_S`, `-GSQ-RCO-IQ3_XXS` and `-GSQ-RCO-Q2_0` (each `.basalt`).
+This build reads model-file version 1, the version at that revision; the repository's `main` holds version 2
+packs, which it refuses. Download with `--revision a229744b82e18c3e12057ab944062c0c713c7006`.
 A model is one file: weights, tokenizer, MTP drafter, expert profile and vision projector.
 
 ## Docs

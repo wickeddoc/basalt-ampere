@@ -6,3 +6,5 @@ docs/community/benchmarks.json text eol=lf
 tools/*.sh text eol=lf
 tools/*.allow text eol=lf
 *.bat text eol=crlf
+# Runs inside the Linux image, whatever the checkout's platform.
+docker/*.sh text eol=lf

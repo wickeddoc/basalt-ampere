@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.ccache
+build*
+bin
+models
+packs
+pack
+mtp
+logs
+**/__pycache__
+**/.pytest_cache
+*.log
+*.nsys-rep
+*.ncu-rep
+*.bat

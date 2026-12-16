@@ -1,0 +1,21 @@
+{
+  "server": {
+    "model": "/models/Qwen3.8-FN-GSQ-RCO-IQ3_XXS.basalt",
+    "gpu": "0",
+    "host": "0.0.0.0",
+    "port": 8088,
+    "parallel": 1
+  },
+  "engine": {
+    "expert-cache": "auto",
+    "prefill": "auto",
+    "kv": "int8",
+    "resident-experts": true,
+    "max-context": 262144,
+    "exp": "solo_stage=1,stage_cpu_gbps=20,stage_link_gbps=24",
+    "resident-budget-gib": 27.5,
+    "ram-guard-gib": 1.5,
+    "expert-profile-save": "/config/profiles/qwen3.8-flash-next-iq3xxs-ampere.profile",
+    "expert-profile-save-every": 1
+  }
+}

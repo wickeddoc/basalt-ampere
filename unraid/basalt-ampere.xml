@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>basalt-ampere</Name>
+  <Repository>ghcr.io/wickeddoc/basalt-ampere:latest</Repository>
+  <Registry>https://github.com/wickeddoc/basalt-ampere/pkgs/container/basalt-ampere</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/wickeddoc/basalt-ampere/issues</Support>
+  <Project>https://github.com/wickeddoc/basalt-ampere</Project>
+  <Overview>Basalt runs the Qwen3.8-Flash-Next mixture-of-experts model on one NVIDIA Ampere GPU (RTX 3090), with the experts that do not fit in VRAM held in system RAM. It serves a web UI and an OpenAI- and Anthropic-compatible API (/v1) on one port.&#xD;
+&#xD;
+Needs the Nvidia Driver plugin (driver 580 or newer), the model on an SSD pool (about 75 GiB, downloaded on first start) and enough free RAM for the experts the GPU does not hold. Settings live in basalt_config.json in the config folder. See docs/unraid.md in the project.</Overview>
+  <Category>AI: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8088]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/wickeddoc/basalt-ampere/main/unraid/basalt-ampere.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/wickeddoc/basalt-ampere/main/assets/basalt-mark-256.png</Icon>
+  <ExtraParams>--runtime=nvidia --ulimit memlock=-1:-1 --stop-timeout=120</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Requires>Nvidia Driver plugin with driver 580 or newer, and an NVIDIA Ampere GPU (RTX 3090).</Requires>
+  <Config Name="Port" Target="8088" Default="8088" Mode="tcp" Description="Web UI and API port." Type="Port" Display="always" Required="true" Mask="false">8088</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/basalt-ampere" Mode="rw" Description="basalt_config.json, the saved expert profile and the unpacked model files." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/basalt-ampere</Config>
+  <Config Name="Models" Target="/models" Default="/mnt/user/appdata/basalt-ampere/models" Mode="rw" Description="The .basalt model file. Keep it on an SSD pool: the engine reads experts and embedding rows from it while serving." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/basalt-ampere/models</Config>
+  <Config Name="API key" Target="BASALT_API_KEY" Default="" Description="Required on /v1/* as Authorization: Bearer KEY or x-api-key. The web UI served by this container works without it." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="GPU" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Description="The RTX 3090's UUID (from the Nvidia Driver plugin page), or all." Type="Variable" Display="always" Required="true" Mask="false">all</Config>
+  <Config Name="Model download repository" Target="BASALT_HF_REPO" Default="jesdga/Qwen3.8-Flash-Next-Basalt" Description="Hugging Face repository the model file named in basalt_config.json is fetched from when it is missing. Empty turns the download off." Type="Variable" Display="advanced" Required="false" Mask="false">jesdga/Qwen3.8-Flash-Next-Basalt</Config>
+  <Config Name="Model download revision" Target="BASALT_HF_REVISION" Default="a229744b82e18c3e12057ab944062c0c713c7006" Description="Commit of the repository to download from. The default holds model-file version 1, the version this engine reads." Type="Variable" Display="advanced" Required="false" Mask="false">a229744b82e18c3e12057ab944062c0c713c7006</Config>
+  <Config Name="Hugging Face token" Target="HF_TOKEN" Default="" Description="Only for a private or gated repository." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="PUID" Target="PUID" Default="99" Description="User the server runs as." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Description="Group the server runs as." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="NVIDIA driver capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,utility" Description="compute for CUDA, utility for NVML." Type="Variable" Display="advanced-hide" Required="true" Mask="false">compute,utility</Config>
+</Container>
